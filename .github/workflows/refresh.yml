@@ -7,7 +7,12 @@ name: FMCSA refresh
 # time and ZenRows credits on a no-op.
 on:
   schedule:
-    - cron: "0 9 * * 1" # Mondays 09:00 UTC
+    # 16:00 UTC, not 09:00. FMCSA republishes its daily files between about
+    # 09:05 and 13:50 UTC (rowsUpdatedAt, observed 2026-12-30 and 12-31). A run
+    # that starts inside that window reads a row count from one version of a
+    # file and downloads another, and the download fails as a short file
+    # (4 of the 6 runs from 2026-11-23 to 12-28).
+    - cron: "0 16 * * 1" # Mondays 16:00 UTC
   workflow_dispatch:
     inputs:
       tag:

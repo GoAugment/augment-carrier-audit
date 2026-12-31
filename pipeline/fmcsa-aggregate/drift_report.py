@@ -151,11 +151,41 @@ SPEC: dict[str, dict] = {
 # DELETE THE ENTRY once the new baseline is committed. Leaving one is how a
 # tripwire quietly stops being one.
 #
-# Currently empty. The prior_revoke_flag entry (11,105 -> 382, FMCSA blanking
+# History: the first prior_revoke_flag entry (11,105 -> 382, FMCSA blanking
 # ~97% of PRIOR_REVOKE in the 2026-08-13 census) did its job: the 20260813
-# refresh landed, the baseline now records 382, and the entry was removed in the
-# same breath rather than left to rot.
-ACKNOWLEDGED: dict[str, dict] = {}
+# refresh landed, the baseline recorded 382, and the entry was removed (#90).
+#
+# The two entries below take the 20260913 baseline across to the next refresh
+# that lands. None has landed since: this check stopped three 20261013 builds
+# on prior_revoke_flag alone and the 20261213 build on both metrics. Each window
+# brackets what those builds measured. Remove both once the new baseline is
+# committed.
+ACKNOWLEDGED: dict[str, dict] = {
+    "prior_revoke_flag": {
+        "from": 348,
+        "to_range": (10, 30),
+        "because": (
+            "FMCSA blanked PRIOR_REVOKE_FLAG a second time. Verified server-side "
+            "against Socrata az4n-8mr2 ($group=prior_revoke_flag) on 2026-12-31: "
+            "'Y' on 134 of 4,549,280 rows, down from 501 after the August "
+            "blanking, so it is upstream and not our download. The four builds "
+            "that reached this check since October counted 18, 18, 18 and 16."
+        ),
+    },
+    "insurer_base_rate": {
+        "from": 0.0331,
+        "to_range": (0.050, 0.070),
+        "because": (
+            "Involuntary suspension notices in Motus RevokeSuspend more than "
+            "doubled. By ORDER1_EFFECTIVE_DATE (Socrata wb4f-neki, 2026-12-31): "
+            "16,841 from 2026-05-14 to 09-13, about 4,200 a month, then 9,398, "
+            "10,139 and 11,364 in the three months to 12-13. The baseline is "
+            "three vintages old, so one comparison spans all of it: the 20261013 "
+            "builds measured 0.0380-0.0395, inside tolerance, and the 20261213 "
+            "build 0.0569."
+        ),
+    },
+}
 
 
 def _count(df: pl.DataFrame, expr: pl.Expr) -> int:
