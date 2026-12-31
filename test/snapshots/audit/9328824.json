@@ -1,0 +1,27 @@
+{
+  "dot": 9328824,
+  "reasonNote": "CRITICAL: new authority under 90 days",
+  "carrierName": "JD MULTI SERVICE ENTERPRISE LLC",
+  "riskLevel": "Critical",
+  "riskScore": 10,
+  "riskTier": "None",
+  "riskContributions": [
+    "+10 [Operations] Very new authority"
+  ],
+  "reasonLabels": [
+    "New authority",
+    "Why the FMCSA SMS scores look clean"
+  ],
+  "axes": {
+    "crash": "na",
+    "unsafeDriving": "na",
+    "hos": "na",
+    "driverOos": "na",
+    "controlledSubstances": "na",
+    "vehicleOos": "na",
+    "hazmatOos": "na",
+    "revocations": "clean",
+    "authority": "critical",
+    "insurance": "na"
+  }
+}

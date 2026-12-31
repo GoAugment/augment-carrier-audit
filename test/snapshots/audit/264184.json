@@ -1,17 +1,19 @@
 {
   "dot": 264184,
-  "reasonNote": "CLEAN-BIG: Schneider National",
+  "reasonNote": "BIG: Schneider National, Unsafe Driving alert since 20261213",
   "carrierName": "SCHNEIDER NATIONAL CARRIERS INC",
-  "riskLevel": "Low",
+  "riskLevel": "Medium",
   "riskScore": 18,
   "riskTier": "Low",
   "riskContributions": [
     "+18 [Safety / compliance] Hard safety signal"
   ],
-  "reasonLabels": [],
+  "reasonLabels": [
+    "Unsafe Driving"
+  ],
   "axes": {
     "crash": "clean",
-    "unsafeDriving": "clean",
+    "unsafeDriving": "elevated",
     "hos": "clean",
     "driverOos": "clean",
     "controlledSubstances": "clean",

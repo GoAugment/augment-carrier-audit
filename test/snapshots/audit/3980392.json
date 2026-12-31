@@ -3,18 +3,15 @@
   "reasonNote": "CENSUS-ONLY: active for-hire carrier, no SMS record",
   "carrierName": "G6 HAULERS LLC",
   "riskLevel": "Medium",
-  "riskScore": 41,
-  "riskTier": "Medium",
+  "riskScore": 27,
+  "riskTier": "Low",
   "riskContributions": [
-    "+10 [Authority / insurance] Recent revocation, since reinstated",
-    "+8 [Context] Insurer / ZIP risk context",
-    "+18 [Authority / insurance] FMCSA suspension notice served",
+    "+18 [Authority / insurance] Repeated authority revocations (reinstated)",
+    "+4 [Context] Insurer / ZIP risk context",
     "+5 [Context] Personal contact/address corroborator"
   ],
   "reasonLabels": [
-    "FMCSA suspended authority for lack of insurance",
-    "High-risk insurer",
-    "Recent revocation, since reinstated"
+    "Repeated authority revocations (reinstated)"
   ],
   "axes": {
     "crash": "clean",
@@ -26,6 +23,6 @@
     "hazmatOos": "na",
     "revocations": "elevated",
     "authority": "clean",
-    "insurance": "elevated"
+    "insurance": "info"
   }
 }

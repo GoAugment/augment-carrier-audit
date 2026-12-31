@@ -3,21 +3,20 @@
   "reasonNote": "ENFORCEMENT: closed enforcement case",
   "carrierName": "ONE STOP USA LLC",
   "riskLevel": "Critical",
-  "riskScore": 63,
-  "riskTier": "High",
+  "riskScore": 43,
+  "riskTier": "Medium",
   "riskContributions": [
-    "+16 [Authority / insurance] Insurance churn",
     "+16 [Safety / compliance] FMCSA enforcement case",
     "+18 [Safety / compliance] Hard safety signal",
-    "+8 [Context] Insurer / ZIP risk context",
+    "+4 [Context] Insurer / ZIP risk context",
     "+5 [Context] Personal contact/address corroborator"
   ],
   "reasonLabels": [
     "ISS, Inspect (top inspection priority)",
-    "High-risk insurer",
     "Acute/critical violations from FMCSA investigation",
     "HOS Compliance",
     "Driver OOS",
+    "Vehicle OOS",
     "Recent enforcement"
   ],
   "axes": {
@@ -26,7 +25,7 @@
     "hos": "high",
     "driverOos": "high",
     "controlledSubstances": "na",
-    "vehicleOos": "clean",
+    "vehicleOos": "elevated",
     "hazmatOos": "na",
     "revocations": "clean",
     "authority": "clean",

@@ -56,7 +56,11 @@ const SNAPSHOT_DOTS: SnapshotDot[] = [
   // Mega carriers — should be Clean despite high inspection volume
   { dot: 53467,    reason: "CLEAN-BIG: Werner Enterprises" },
   { dot: 80806,    reason: "CLEAN-BIG: J B Hunt" },
-  { dot: 264184,   reason: "CLEAN-BIG: Schneider National" },
+  // Schneider is no longer a clean baseline. In 20261213 its Unsafe Driving
+  // percentile among mega carriers went 59 -> 68, past the 65 alert line, on a
+  // measure of 1.35 -> 1.40, so it reads Medium with one alert. Kept so the
+  // next move in either direction shows up here.
+  { dot: 264184,   reason: "BIG: Schneider National, Unsafe Driving alert since 20261213" },
 
   // Critical: $0 BIPD insurance
   { dot: 3670294,  reason: "CRITICAL: $0 BIPD" },
@@ -75,8 +79,15 @@ const SNAPSHOT_DOTS: SnapshotDot[] = [
 
   // High/Critical: SMS BASIC alerts
   { dot: 3409034,  reason: "HIGH: Unsafe Driving alert" },
-  { dot: 4307204,  reason: "CRITICAL: Vehicle OOS alert" },
-  { dot: 4223883,  reason: "HIGH: HOS alert" },
+  // NKB TRUCKING (4307204) went inactive and left the parquet in 20261213.
+  // COOLEY COMPANY sits at the 99th Vehicle Maintenance percentile in both
+  // 20260913 and 20261213 on 83 inspections.
+  { dot: 1647697,  reason: "CRITICAL: Vehicle OOS alert" },
+  // LBLMX LOGISTICS (4223883) went inactive with a revocation in 20261213, so
+  // its row stopped being about HOS. FINSTER COURIER carries an HOS alert and
+  // no other BASIC alert in both 20260913 and 20261213 (94th percentile, 502
+  // inspections), which reads Medium.
+  { dot: 751209,   reason: "MEDIUM: HOS alert" },
 
   // High: crash rate
   { dot: 572610,   reason: "HIGH: crashes per million miles" },
@@ -89,8 +100,11 @@ const SNAPSHOT_DOTS: SnapshotDot[] = [
   // 20260813 and 20260913 vintages, so it should survive a few rotations.
   { dot: 1727694,  reason: "FATAL: ≥1 fatal crash in 24mo" },
 
-  // New authority
-  { dot: 4572009,  reason: "CRITICAL: new authority under 90 days" },
+  // New authority. Age is measured against the wall clock, so this one expires
+  // 90 days after the DOT was added whatever the parquet says: VFV TRANSPORT
+  // (4572009) aged out between refreshes. JD MULTI SERVICE ENTERPRISE was added
+  // 2026-12-18 and holds until about 2027-03-18.
+  { dot: 9328824,  reason: "CRITICAL: new authority under 90 days" },
 
   // Address chameleon (already used in rule fixtures, included for coverage)
   { dot: 2763893,  reason: "CRITICAL: 66 OOS DOTs at same address" },
@@ -105,28 +119,35 @@ const SNAPSHOT_DOTS: SnapshotDot[] = [
 
   // Identity/chameleon via the shut-down contact graph. Both share email AND
   // phone with several shut-down involuntarily-revoked DOTs — 3436431 with
-  // three serial "J & G" carriers, 3770548 with four home-delivery ones. These
-  // were invisible before the shut-down universe moved off the SMS census
+  // three serial "J & G" carriers, 2107808 with three by email and two by
+  // phone, the same five links in 20260913 and 20261213. These were invisible
+  // before the shut-down universe moved off the SMS census
   // (build_risk_signals.cjs), so they guard that regression specifically.
+  // SGA SERVICES (3770548) went inactive and left the parquet in 20261213.
   { dot: 3436431,  reason: "IDENTITY: email+phone shared with shut-down revoked DOTs" },
-  { dot: 3770548,  reason: "IDENTITY: email+phone shared with shut-down revoked DOTs" },
+  { dot: 2107808,  reason: "IDENTITY: email+phone shared with shut-down revoked DOTs" },
 
   // FMCSA involuntary suspension for lack of insurance — replaces the dead
   // imminent-lapse rule. This carrier rendered Medium with "$750k meets
   // required" before the signal existed, because the coverage on file predates
   // the suspension.
   // JESTEVA TRANSPORT (3008423) cured its suspension 2026-10-01. CORY PATTEN'S
-  // has had its motor-carrier docket MC-621212 suspended since 2026-07-04 and
-  // is present in both the 20260813 and 20260913 vintages.
-  { dot: 750770,   reason: "CRITICAL: authority suspended for no insurance" },
+  // (750770) went inactive and left the parquet in 20261213. SPEEDWAY TRUCKING
+  // has had its motor-carrier docket MC-1633242 inactive since 2026-07-05 and
+  // is present in both the 20260913 and 20261213 vintages.
+  { dot: 4224253,  reason: "CRITICAL: authority suspended for no insurance" },
 
   // In FMCSA's Company Census but not its SMS census, so no SMS inspections,
   // percentiles, or ISS. These DOTs had no row at all before 20260913 and the
   // API returned them as unresolved. 3980392 is one of the DOTs a customer
-  // reported on 2026-10-09; 604355 adds 10 power units and 800k miles, enough
-  // for the crash-rate and fleet-plausibility paths to run.
+  // reported on 2026-10-09; 2043283 adds 10 power units and 330k miles, enough
+  // for the crash-rate and fleet-plausibility paths to run. POSTAL
+  // TRANSPORTATION (604355) held that slot until one inspection moved it into
+  // the SMS census in 20261213. Carriers this size rarely stay census-only
+  // (two with 10+ power units and 300k+ miles did from 20260913 to 20261213),
+  // so expect to re-pin this one.
   { dot: 3980392,  reason: "CENSUS-ONLY: active for-hire carrier, no SMS record" },
-  { dot: 604355,   reason: "CENSUS-ONLY: 10 power units, no SMS record" },
+  { dot: 2043283,  reason: "CENSUS-ONLY: 10 power units, no SMS record" },
 ];
 
 interface AuditSnapshot {

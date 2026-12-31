@@ -1,0 +1,26 @@
+{
+  "dot": 2107808,
+  "reasonNote": "IDENTITY: email+phone shared with shut-down revoked DOTs",
+  "carrierName": "BRANDIE RAYE LLC",
+  "riskLevel": "Medium",
+  "riskScore": 49,
+  "riskTier": "Medium",
+  "riskContributions": [
+    "+20 [Identity / chameleon] Identity tied to shut-down revoked DOT",
+    "+24 [Identity / chameleon] Shares insurance policy with revoked carrier",
+    "+5 [Context] Personal contact/address corroborator"
+  ],
+  "reasonLabels": [],
+  "axes": {
+    "crash": "na",
+    "unsafeDriving": "clean",
+    "hos": "clean",
+    "driverOos": "clean",
+    "controlledSubstances": "na",
+    "vehicleOos": "clean",
+    "hazmatOos": "na",
+    "revocations": "clean",
+    "authority": "clean",
+    "insurance": "clean"
+  }
+}

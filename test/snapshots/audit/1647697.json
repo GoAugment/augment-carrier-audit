@@ -1,0 +1,30 @@
+{
+  "dot": 1647697,
+  "reasonNote": "CRITICAL: Vehicle OOS alert",
+  "carrierName": "COOLEY COMPANY",
+  "riskLevel": "Critical",
+  "riskScore": 18,
+  "riskTier": "Low",
+  "riskContributions": [
+    "+18 [Safety / compliance] Hard safety signal"
+  ],
+  "reasonLabels": [
+    "ISS, Inspect (top inspection priority)",
+    "FAST Act High-Risk, triggered",
+    "HOS Compliance",
+    "Driver OOS",
+    "Vehicle OOS"
+  ],
+  "axes": {
+    "crash": "clean",
+    "unsafeDriving": "clean",
+    "hos": "high",
+    "driverOos": "high",
+    "controlledSubstances": "na",
+    "vehicleOos": "high",
+    "hazmatOos": "na",
+    "revocations": "clean",
+    "authority": "clean",
+    "insurance": "info"
+  }
+}
