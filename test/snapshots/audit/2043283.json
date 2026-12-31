@@ -1,0 +1,22 @@
+{
+  "dot": 2043283,
+  "reasonNote": "CENSUS-ONLY: 10 power units, no SMS record",
+  "carrierName": "TRI COUNTY WELDING AND FABRICATION LLC",
+  "riskLevel": "Low",
+  "riskScore": 0,
+  "riskTier": "None",
+  "riskContributions": [],
+  "reasonLabels": [],
+  "axes": {
+    "crash": "clean",
+    "unsafeDriving": "na",
+    "hos": "na",
+    "driverOos": "na",
+    "controlledSubstances": "na",
+    "vehicleOos": "na",
+    "hazmatOos": "na",
+    "revocations": "clean",
+    "authority": "clean",
+    "insurance": "clean"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "dot": 751209,
+  "reasonNote": "MEDIUM: HOS alert",
+  "carrierName": "FINSTER COURIER INCORPORATED",
+  "riskLevel": "Medium",
+  "riskScore": 42,
+  "riskTier": "Medium",
+  "riskContributions": [
+    "+18 [Safety / compliance] Hard safety signal",
+    "+24 [Identity / chameleon] Shares insurance policy with revoked carrier"
+  ],
+  "reasonLabels": [
+    "ISS, Inspect (top inspection priority)",
+    "HOS Compliance"
+  ],
+  "axes": {
+    "crash": "clean",
+    "unsafeDriving": "clean",
+    "hos": "high",
+    "driverOos": "clean",
+    "controlledSubstances": "clean",
+    "vehicleOos": "clean",
+    "hazmatOos": "elevated",
+    "revocations": "clean",
+    "authority": "info",
+    "insurance": "info"
+  }
+}

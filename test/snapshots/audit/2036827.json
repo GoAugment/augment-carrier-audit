@@ -3,7 +3,7 @@
   "reasonNote": "ENFORCEMENT: closed enforcement case",
   "carrierName": "NADIA ALICIA GRIMALDO YANEZ",
   "riskLevel": "Critical",
-  "riskScore": 89,
+  "riskScore": 95,
   "riskTier": "Critical",
   "riskContributions": [
     "+16 [Authority / insurance] Insurance churn",
@@ -11,6 +11,7 @@
     "+18 [Safety / compliance] Hard safety signal",
     "+8 [Context] Insurer / ZIP risk context",
     "+20 [Identity / chameleon] Identity tied to shut-down revoked DOT",
+    "+6 [Identity / chameleon] Phone area code outside domicile",
     "+6 [Identity / chameleon] Operates mostly outside home state",
     "+5 [Context] Personal contact/address corroborator"
   ],

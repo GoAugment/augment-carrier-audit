@@ -1,13 +1,15 @@
 {
-  "dot": 750770,
+  "dot": 4224253,
   "reasonNote": "CRITICAL: authority suspended for no insurance",
-  "carrierName": "CORY PATTEN'S AUTO & TRUCK WORKS LTD",
+  "carrierName": "SPEEDWAY TRUCKING LLC",
   "riskLevel": "Critical",
-  "riskScore": 60,
-  "riskTier": "High",
+  "riskScore": 81,
+  "riskTier": "Critical",
   "riskContributions": [
     "+30 [Authority / insurance] Recent revocation",
-    "+30 [Authority / insurance] Authority suspended for no insurance"
+    "+16 [Authority / insurance] Insurance churn",
+    "+30 [Authority / insurance] Authority suspended for no insurance",
+    "+5 [Context] Personal contact/address corroborator"
   ],
   "reasonLabels": [
     "FMCSA suspended authority for lack of insurance",
@@ -15,12 +17,12 @@
     "Why the FMCSA SMS scores look clean"
   ],
   "axes": {
-    "crash": "clean",
+    "crash": "na",
     "unsafeDriving": "clean",
     "hos": "clean",
     "driverOos": "clean",
     "controlledSubstances": "na",
-    "vehicleOos": "na",
+    "vehicleOos": "clean",
     "hazmatOos": "na",
     "revocations": "high",
     "authority": "critical",

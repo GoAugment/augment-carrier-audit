@@ -1,15 +1,17 @@
 {
-  "dot": 4572009,
+  "dot": 9328824,
   "reasonNote": "CRITICAL: new authority under 90 days",
-  "carrierName": "VFV TRANSPORT LLC",
-  "riskLevel": "Low",
-  "riskScore": 14,
+  "carrierName": "JD MULTI SERVICE ENTERPRISE LLC",
+  "riskLevel": "Critical",
+  "riskScore": 10,
   "riskTier": "None",
   "riskContributions": [
-    "+6 [Operations] New authority",
-    "+8 [Safety / compliance] Elevated safety context"
+    "+10 [Operations] Very new authority"
   ],
-  "reasonLabels": [],
+  "reasonLabels": [
+    "New authority",
+    "Why the FMCSA SMS scores look clean"
+  ],
   "axes": {
     "crash": "na",
     "unsafeDriving": "na",
@@ -19,7 +21,7 @@
     "vehicleOos": "na",
     "hazmatOos": "na",
     "revocations": "clean",
-    "authority": "clean",
+    "authority": "critical",
     "insurance": "na"
   }
 }

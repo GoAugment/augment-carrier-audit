@@ -36,13 +36,14 @@ export const RULES: Rule[] = [
       critical: "FMCSA status_code is anything other than 'A' (Active).",
     },
     fixtures: {
-      // Pinned to a carrier inactive in BOTH the 20260813 and 20260913 vintages.
+      // Pinned to a carrier inactive in BOTH the 20260913 and 20261213 vintages.
       // Prior fixtures aged out as fixture rot doing its job, not a bug:
       // HR SERVICES LLC (2439172) reactivated I -> A between 20260812 and
       // 20260813; MAGNIFICENT MILE TRUCKING LLC (4041655) dropped out of the
-      // parquet entirely in 20260913. Only a handful of carriers stay inactive
-      // across two vintages, so prefer stability over fleet size here.
-      critical: { dot: 4719316, reason: "STRAIT GATE TRANSPORT LLC: status_code=I in both 20260813 and 20260913, no insurance suspension." },
+      // parquet entirely in 20260913; STRAIT GATE TRANSPORT LLC (4719316) did
+      // the same in 20261213. Of the 10,379 carriers inactive in 20260913, 8,999
+      // were gone by 20261213, so expect to re-pin this one most vintages.
+      critical: { dot: 4562502, reason: "PENDLETON LAND CO: status_code=I in both 20260913 and 20261213, no insurance suspension." },
       none: { dot: 53467, reason: "Werner Enterprises: status_code=A." },
     },
   },
@@ -63,7 +64,8 @@ export const RULES: Rule[] = [
       // Age is measured against the wall clock (Date.now()), not the snapshot,
       // so pick the youngest DOT in the latest parquet to maximise runway.
       // MOVERS 4 U LLC (4586265, added 2026-06-23) crossed 90 days in Sep 2026.
-      critical: { dot: 4946798, reason: "DL BEST TRUCKING INC: dot_add_date 2026-08-28, < 90 days until ~2026-11-26." },
+      // DL BEST TRUCKING INC (4946798, added 2026-08-28) crossed on 2026-11-26.
+      critical: { dot: 9738944, reason: "CLB INVESTMENTS AND HOLDINGS LLC: dot_add_date 2026-12-18, < 90 days until ~2027-03-18." },
       none: { dot: 53467, reason: "Werner: established carrier, > 30 years old." },
     },
   },
@@ -81,7 +83,11 @@ export const RULES: Rule[] = [
       critical: "Safety rating = Unsatisfactory.",
     },
     fixtures: {
-      critical: { dot: 3720632, reason: "STATE AUTO GROUP LLC: Unsatisfactory rated 2026-05-27." },
+      // STATE AUTO GROUP LLC (3720632, rated 2026-05-27) went inactive and left
+      // the parquet in 20261213. A fresh Unsatisfactory rating usually ends that
+      // way, so this is pinned to one that has stood since 1993 on a carrier
+      // FMCSA still lists as active.
+      critical: { dot: 494266, reason: "PRESTIGE FARMS INC: Unsatisfactory rated 1993-09-05, status_code=A in both 20260913 and 20261213." },
       none: { dot: 53467, reason: "Werner: Satisfactory." },
     },
   },
@@ -97,7 +103,9 @@ export const RULES: Rule[] = [
     fixtures: {
       // R & R TRANSPORTATION INC (305573) now carries safety_rating=S in the
       // 20260913 vintage (same 2026-04-21 rating date), so it stopped firing.
-      critical: { dot: 2938438, reason: "VANTAGE CARRIER LLC: Conditional rated 2026-08-25, 134 power units." },
+      // VANTAGE CARRIER LLC (2938438) went inactive and left the parquet in
+      // 20261213.
+      critical: { dot: 1746040, reason: "AUTOBAHN USA FREIGHT LINES LTD: Conditional rated 2025-01-13, 118 power units, unchanged in 20260913 and 20261213." },
       none: { dot: 53467, reason: "Werner: Satisfactory." },
     },
   },
@@ -178,8 +186,9 @@ export const RULES: Rule[] = [
       high: "BIPD on file > $0 and < $750,000 with active property authority.",
     },
     fixtures: {
-      // Sampled from May 2026 snapshot. Refresh if filing updates.
-      high: { dot: 3881024, reason: "IN A RUSH DELIVERY LLC: $300k BIPD on file, below $750k minimum, otherwise clean." },
+      // IN A RUSH DELIVERY LLC (3881024) raised its filing from $300k to $1M
+      // between 20260913 and 20261213. Refresh if the filing updates.
+      high: { dot: 882446, reason: "DUFFIELD MARINE INC: $300k BIPD on file since 2017, below $750k minimum, otherwise clean." },
       none: { dot: 53467, reason: "Werner: $1M+ BIPD on file." },
     },
   },
@@ -244,10 +253,13 @@ export const RULES: Rule[] = [
       high: "FMCSA PRIOR_REVOKE_FLAG = Y AND PRIOR_REVOKE_DOT_NUMBER is either unrecorded (0) or a DOT more than one edit away from this carrier's own. Capped at High since the 2026-08 blanking; reaches Critical only via the chameleon cluster.",
     },
     fixtures: {
-      // Pinned to a carrier flagged in BOTH the 20260812 and 20260813 vintages,
-      // so a refresh doesn't rot it. The previous fixture (DOT 12311) lost its
-      // flag entirely in the 2026-08-13 blanking.
-      high: { dot: 321804, reason: "FMH MATERIAL HANDLING SOLUTIONS: prior_revoke_flag=Y, predecessor unrecorded (0)." },
+      // Pinned to a carrier flagged in BOTH the 20260913 and 20261213 vintages.
+      // FMCSA has blanked this field twice: DOT 12311 lost its flag in the
+      // 2026-08-13 census, and FMH MATERIAL HANDLING SOLUTIONS (321804) lost it
+      // by 20261213. In that vintage 16 carriers still carry the flag and this
+      // rule fires on two of them: this one and ESTEVEZ LANDSCAPING LLC
+      // (3090980). The other 14 name themselves as predecessor or name none.
+      high: { dot: 1712002, reason: "WARLUN ENTERPRISES INC: prior_revoke_flag=Y, predecessor unrecorded (0)." },
       none: [
         { dot: 53467, reason: "Werner: no prior-revoke flag." },
         // Guards the typo screen: FMCSA recorded 102143 as the predecessor of
@@ -624,7 +636,9 @@ export const RULES: Rule[] = [
       caution:  "Between P85 and P90 for peer group.",
     },
     fixtures: {
-      critical: { dot: 4409190, reason: "LCR FORD TRUCKING LLC: 100% HOS violation rate on 12 inspections." },
+      // LCR FORD TRUCKING LLC (4409190) went inactive and left the parquet in
+      // 20261213.
+      critical: { dot: 3495676, reason: "DELTA PRIME LLC: 100th HOS percentile in both 20260913 and 20261213, violations in 96 of 1,149 inspections." },
       none: { dot: 53467, reason: "Werner: clean HOS record." },
     },
   },
@@ -656,7 +670,8 @@ export const RULES: Rule[] = [
       caution:  "Between P85 and P90 for peer group.",
     },
     fixtures: {
-      critical: { dot: 4307204, reason: "NKB TRUCKING LLC: 100% vehicle OOS rate on 13 inspections." },
+      // NKB TRUCKING LLC (4307204) went inactive and left the parquet in 20261213.
+      critical: { dot: 1647697, reason: "COOLEY COMPANY: 99th Vehicle Maintenance percentile in both 20260913 and 20261213, OOS in 58 of 83 inspections, insured and active." },
       none: { dot: 53467, reason: "Werner: clean Vehicle OOS rate." },
     },
   },
@@ -723,7 +738,11 @@ export const RULES: Rule[] = [
       // docket: the pipeline collapses suspensions to the DOT, so a dormant
       // broker docket can flag a carrier whose property authority is fine
       // (DAILY STAR EXPRESS, 3296774, is exactly that false positive).
-      critical: { dot: 750770, reason: "CORY PATTEN'S AUTO & TRUCK WORKS LTD: MC-621212 suspended 2026-07-04 for no insurance, $0 BIPD on file, still inactive in Motus 2026-10-02." },
+      // CORY PATTEN'S AUTO & TRUCK WORKS LTD (750770) went inactive and left the
+      // parquet in 20261213. BOOKER TRANSPORTATION SERVICES INC (527990) looks
+      // like the obvious replacement and is the same false positive as DAILY
+      // STAR: its broker docket is suspended, its motor carrier docket is Active.
+      critical: { dot: 4224253, reason: "SPEEDWAY TRUCKING LLC: motor carrier docket MC-1633242 inactive since 2026-07-05 for no insurance (Motus AuthHist, checked 2026-12-31), suspension in effect in both 20260913 and 20261213." },
       none: { dot: 53467, reason: "Werner: no suspension." },
     },
   },
@@ -738,7 +757,14 @@ export const RULES: Rule[] = [
       high: "Cancellation effective within ~45 days, no replacement on file.",
     },
     fixtures: {
-      high: { dot: 784547, reason: "DEOL BROS EXPRESS INC: last BIPD policy cancels 2026-09-10 (~29 days out), $1.5M on file, no replacement, and no FMCSA suspension — so the lapse rule itself fires rather than being superseded by the suspension signal." },
+      // DEOL BROS EXPRESS INC (784547) has no pending cancellation in 20261213.
+      // This fixture lasts about one vintage by nature: the lapse either happens
+      // (and the suspension rule takes over) or is cured. Before pinning the next
+      // one, confirm in Motus Insur that no newer policy is on file. The merged
+      // ActPendInsur does not carry active post-cutover policies, so a replaced
+      // policy can still read as a pending lapse (ELBE USA TRANSPORTATION LLC,
+      // 4120699, is one).
+      high: { dot: 934139, reason: "ROBERT JAMES BOYD: last BIPD policy cancels 2027-01-23, $750k on file, no other active filing in Motus Insur on 2026-12-31, and no FMCSA suspension — so the lapse rule itself fires rather than being superseded by the suspension signal." },
       none: { dot: 53467, reason: "Werner: active BIPD insurance, no pending lapse." },
     },
   },
@@ -800,7 +826,7 @@ export const RULES: Rule[] = [
       // Ryder) as their top sibling — a fixture anchored on one of those would
       // enshrine the exact leasing-pool false positive the concentration floor
       // exists to suppress.
-      caution:  { dot: 1106798, reason: "GREEN HORIZONS INC (relaxed-floor): 27% diffuse across 4 siblings, top sibling CARROLL FULMER LOGISTICS at 9.1% — below the 10% default floor, so it fires only via the relaxed branch. Replaced NOBLE TRANS (2516921), which drifted 25.9% -> 22.2% within a single refresh. If the relaxed-floor branch is ever removed, this fixture stops firing, which is the point of it.", expectMatch: /run under \d+ other active DOTs/ },
+      caution:  { dot: 2956232, reason: "CANNON TRUCKING (relaxed-floor): 29% diffuse (5 of 17 VINs) across 6 siblings, top sibling WALSH TRUCKING CO LTD at 5.9% — below the 10% default floor, so it fires only via the relaxed branch, on its rapid-replace flag. Same share and top sibling in 20260913 and 20261213. Replaced GREEN HORIZONS INC (1106798), which drifted 27% -> 18% by 20261213, as NOBLE TRANS (2516921) had before it. If the relaxed-floor branch is ever removed, this fixture stops firing, which is the point of it.", expectMatch: /run under \d+ other active DOTs/ },
       none: [
         { dot: 53467, reason: "Werner: trucks unique to the operating fleet." },
         {
@@ -847,7 +873,8 @@ export const RULES: Rule[] = [
     // ~3,000 carriers between them and would swamp the signal with false
     // positives.
     fixtures: {
-      critical: { dot: 4514820, reason: "GOLLA GROUP LLC: 82 shut-down VIN partners against 2 reported trucks (ratio 41). Most recent: AUTOHAULX LLC." },
+      // GOLLA GROUP LLC (4514820) went inactive and left the parquet in 20261213.
+      critical: { dot: 3761518, reason: "FOKO LOGISTICS LLC: 11 shut-down VIN partners against 1 reported truck (ratio 11) in both 20260913 and 20261213. Most recent: XTRANSPORT LLC." },
       high:     { dot: 2370225, reason: "TRAINA SERVICES LLC: 4 shut-down partners, 1 truck (ratio 4.0). Most recent: ATLAS ONE EXPRESS LLC." },
       caution:  { dot: 271644,  reason: "RONALD L WILCOX: a single shut-down partner (DSC TRUCKING INC) on a 1-truck fleet — ratio 1.0, the honest-used-truck case that still warrants a look." },
       none: [

@@ -3,11 +3,10 @@
   "reasonNote": "MEDIUM: rapid replace + 2 cancellations",
   "carrierName": "DJI EXPRESS LLC",
   "riskLevel": "Medium",
-  "riskScore": 25,
+  "riskScore": 21,
   "riskTier": "Low",
   "riskContributions": [
     "+16 [Authority / insurance] Insurance churn",
-    "+4 [Context] Insurer / ZIP risk context",
     "+5 [Context] Personal contact/address corroborator"
   ],
   "reasonLabels": [],
